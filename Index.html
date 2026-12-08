@@ -1,0 +1,85 @@
+
+
+```
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smriti</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#FFF9EB;color:#222}
+#app{max-width:480px;margin:0 auto;height:100dvh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#fff;border-bottom:1px solid #eee}
+.dot{width:9px;height:9px;border-radius:50%;background:#4CAF50}.cut{margin-left:auto;background:#e53935;color:#fff;border:0;border-radius:999px;padding:8px 12px;cursor:pointer}
+#drawer{display:none;background:#fff;padding:8px;border-bottom:1px solid #eee} .item{display:flex;justify-content:space-between;padding:6px}
+#list{flex:1;overflow:auto;padding:12px}.b{max-width:80%;padding:10px 12px;border-radius:18px;margin:8px 0;white-space:pre-wrap}
+.u{background:#6ED5C0;margin-left:auto}.a{background:#fff;border:1px solid #eee}
+.typing i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#aaa;margin-right:3px;animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+#orb{width:56px;height:56px;border-radius:50%;margin:6px auto;background:radial-gradient(circle at 30% 30%,#ffd54f,#6ED5C0,#4FC3F7);filter:blur(.4px);opacity:.5;transition:.3s}
+.on{opacity:1;transform:scale(1.15)} footer{display:flex;gap:6px;padding:8px;background:#fff;border-top:1px solid #eee}
+input{flex:1;padding:10px;border:1px solid #ddd;border-radius:999px} button{border:0;border-radius:999px;background:#6ED5C0;padding:10px 14px;cursor:pointer}
+</style></head><body>
+<div id="app">
+<header><strong>Smriti</strong><span class="dot"></span><small>talkative AI</small>
+<button class="cut" id="cut">End</button><button id="menu">•••</button></header>
+<div id="drawer"><button id="new">+ New Chat</button><button id="clear">Clear All</button><div id="chats"></div></div>
+<div id="orb"></div><div id="list"></div>
+<footer><input id="in" placeholder="Likho ya bolo..."><button id="mic">Mic</button><button id="send">Send</button></footer>
+</div>
+<script>
+const list=document.getElementById('list'),inp=document.getElementById('in'),orb=document.getElementById('orb');
+const brain=t=>{t=t.toLowerCase();if(t.includes('namaste')||t.includes('hello')||t.includes('hi'))return "Namaste! Main Smriti hun, bol ke maza aa raha hai. Batao kya soch rahe ho?";if(t.includes('naam')||t.includes('name'))return "Mera naam Smriti hai, main yaad karne ke liye bani hun.";if(t.includes('kaise')||t.includes('how'))return "Bilkul badhiya! Tum kaise ho?";return ["Samajh gaya! Toh batao, aage kya karna hai?","Accha, aur sunao?","Main sun rahi hun, bolo man ki baat.","Badiya soch hai, thoda aur batao?"][Math.floor(Math.random()*4)]};
+function add(txt,cls){const d=document.createElement('div');d.className='b '+cls;d.textContent=txt;list.appendChild(d);list.scrollTop=list.scrollHeight}
+function speak(txt){orb.classList.add('on');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='hi-IN';const v=speechSynthesis.getVoices().find(x=>x.lang.startsWith('hi'));if(v)u.voice=v;u.onend=()=>orb.classList.remove('on');speechSynthesis.speak(u)}
+function reply(txt){orb.classList.add('on');const t=document.createElement('div');t.className='b a typing';t.innerHTML='<i></i><i></i><i></i>';list.appendChild(t);list.scrollTop=list.scrollHeight;setTimeout(()=>{t.remove();const r=brain(txt);add(r,'a');speak(r)},900)}
+function send(){const v=inp.value.trim();if(!v)return;inp.value='';add(v,'u');reply(v)}
+document.getElementById('send').onclick=send;inp.onkeydown=e=>{if(e.key==='Enter')send()};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
+document.getElementById('mic').onclick=()=>{if(!SR)return alert('Voice not supported');rec=new SR();rec.lang='hi-IN';rec.onresult=e=>{inp.value=e.results[0][0].transcript};rec.onstart=()=>orb.classList.add('on');rec.onend=()=>orb.classList.remove('on');rec.start()};
+document.getElementById('cut').onclick=()=>{speechSynthesis.cancel();if(rec)rec.stop();orb.classList.remove('on');add('Call end ho gaya.','a')};
+document.getElementById('menu').onclick=()=>{document.getElementById('drawer').style.display=document.getElementById('drawer').style.display==='block'?'none':'block'};
+document.getElementById('new').onclick=()=>{list.innerHTML='';add('Naya chat shuru! Namaste, main Smriti.','a')};
+document.getElementById('clear').onclick=()=>{list.innerHTML=''};
+add('Namaste, main Smriti hun. Mic dabao aur bolo, ya type karke Send kar do.','a');
+</script></body></html>
+```html
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smriti</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#FFF9EB;color:#222}
+#app{max-width:480px;margin:0 auto;height:100dvh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#fff;border-bottom:1px solid #eee}
+.dot{width:9px;height:9px;border-radius:50%;background:#4CAF50}.cut{margin-left:auto;background:#e53935;color:#fff;border:0;border-radius:999px;padding:8px 12px;cursor:pointer}
+#drawer{display:none;background:#fff;padding:8px;border-bottom:1px solid #eee} .item{display:flex;justify-content:space-between;padding:6px}
+#list{flex:1;overflow:auto;padding:12px}.b{max-width:80%;padding:10px 12px;border-radius:18px;margin:8px 0;white-space:pre-wrap}
+.u{background:#6ED5C0;margin-left:auto}.a{background:#fff;border:1px solid #eee}
+.typing i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#aaa;margin-right:3px;animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+#orb{width:56px;height:56px;border-radius:50%;margin:6px auto;background:radial-gradient(circle at 30% 30%,#ffd54f,#6ED5C0,#4FC3F7);filter:blur(.4px);opacity:.5;transition:.3s}
+.on{opacity:1;transform:scale(1.15)} footer{display:flex;gap:6px;padding:8px;background:#fff;border-top:1px solid #eee}
+input{flex:1;padding:10px;border:1px solid #ddd;border-radius:999px} button{border:0;border-radius:999px;background:#6ED5C0;padding:10px 14px;cursor:pointer}
+</style></head><body>
+<div id="app">
+<header><strong>Smriti</strong><span class="dot"></span><small>talkative AI</small>
+<button class="cut" id="cut">End</button><button id="menu">•••</button></header>
+<div id="drawer"><button id="new">+ New Chat</button><button id="clear">Clear All</button><div id="chats"></div></div>
+<div id="orb"></div><div id="list"></div>
+<footer><input id="in" placeholder="Likho ya bolo..."><button id="mic">Mic</button><button id="send">Send</button></footer>
+</div>
+<script>
+const list=document.getElementById('list'),inp=document.getElementById('in'),orb=document.getElementById('orb');
+const brain=t=>{t=t.toLowerCase();if(t.includes('namaste')||t.includes('hello')||t.includes('hi'))return "Namaste! Main Smriti hun, bol ke maza aa raha hai. Batao kya soch rahe ho?";if(t.includes('naam')||t.includes('name'))return "Mera naam Smriti hai, main yaad karne ke liye bani hun.";if(t.includes('kaise')||t.includes('how'))return "Bilkul badhiya! Tum kaise ho?";return ["Samajh gaya! Toh batao, aage kya karna hai?","Accha, aur sunao?","Main sun rahi hun, bolo man ki baat.","Badiya soch hai, thoda aur batao?"][Math.floor(Math.random()*4)]};
+function add(txt,cls){const d=document.createElement('div');d.className='b '+cls;d.textContent=txt;list.appendChild(d);list.scrollTop=list.scrollHeight}
+function speak(txt){orb.classList.add('on');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='hi-IN';const v=speechSynthesis.getVoices().find(x=>x.lang.startsWith('hi'));if(v)u.voice=v;u.onend=()=>orb.classList.remove('on');speechSynthesis.speak(u)}
+function reply(txt){orb.classList.add('on');const t=document.createElement('div');t.className='b a typing';t.innerHTML='<i></i><i></i><i></i>';list.appendChild(t);list.scrollTop=list.scrollHeight;setTimeout(()=>{t.remove();const r=brain(txt);add(r,'a');speak(r)},900)}
+function send(){const v=inp.value.trim();if(!v)return;inp.value='';add(v,'u');reply(v)}
+document.getElementById('send').onclick=send;inp.onkeydown=e=>{if(e.key==='Enter')send()};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
+document.getElementById('mic').onclick=()=>{if(!SR)return alert('Voice not supported');rec=new SR();rec.lang='hi-IN';rec.onresult=e=>{inp.value=e.results[0][0].transcript};rec.onstart=()=>orb.classList.add('on');rec.onend=()=>orb.classList.remove('on');rec.start()};
+document.getElementById('cut').onclick=()=>{speechSynthesis.cancel();if(rec)rec.stop();orb.classList.remove('on');add('Call end ho gaya.','a')};
+document.getElementById('menu').onclick=()=>{document.getElementById('drawer').style.display=document.getElementById('drawer').style.display==='block'?'none':'block'};
+document.getElementById('new').onclick=()=>{list.innerHTML='';add('Naya chat shuru! Namaste, main Smriti.','a')};
+document.getElementById('clear').onclick=()=>{list.innerHTML=''};
+add('Namaste, main Smriti hun. Mic dabao aur bolo, ya type karke Send kar do.','a');
+</script></body></html>
+```
