@@ -534,3 +534,77 @@ header {
 }
 </style>
 
+<style>
+/* ===== SMRITI SPLIT SCREEN LAYOUT ===== */
+
+/* Orb stays in upper area */
+#smriti-orb-stage {
+  position: fixed !important;
+  top: 36dvh !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: 250px !important;
+  height: 230px !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+}
+
+/* Keep messages in lower area only */
+#chat {
+  position: fixed !important;
+  top: 55dvh !important;
+  bottom: 95px !important;
+  left: 0 !important;
+  right: 0 !important;
+
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0 !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: stretch !important;
+
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+
+  padding: 12px 14px 20px !important;
+  gap: 12px !important;
+
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  scroll-behavior: smooth;
+
+  z-index: 3 !important;
+}
+
+/* Messages retain their natural size */
+#chat .msg {
+  flex: 0 0 auto !important;
+  width: fit-content;
+  max-width: 85%;
+}
+
+/* Input fixed at bottom */
+#form {
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 10 !important;
+}
+
+/* Mobile adjustments */
+@media (max-height: 650px) {
+  #smriti-orb-stage {
+    top: 33dvh !important;
+  }
+
+  #chat {
+    top: 52dvh !important;
+  }
+}
+</style>
+
