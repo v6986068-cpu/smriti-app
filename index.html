@@ -608,3 +608,81 @@ header {
 }
 </style>
 
+
+<script>
+// ===== SMRITI NATURAL HINDI VOICE V2 =====
+
+(function () {
+
+  const synth = window.speechSynthesis;
+  if (!synth) return;
+
+  let hindiVoice = null;
+
+  // Find the best available Hindi voice
+  function loadNaturalVoice() {
+    const voices = synth.getVoices();
+
+    const hindiVoices = voices.filter(v =>
+      v.lang.toLowerCase().startsWith("hi")
+    );
+
+    // Prefer a Hindi voice with a female-sounding name,
+    // if the device provides one.
+    hindiVoice =
+      hindiVoices.find(v =>
+        /female|woman|heera|swara|aditi/i.test(v.name)
+      ) ||
+      hindiVoices.find(v =>
+        v.lang.toLowerCase() === "hi-in"
+      ) ||
+      hindiVoices[0] ||
+      null;
+  }
+
+  loadNaturalVoice();
+  synth.addEventListener("voiceschanged", loadNaturalVoice);
+
+  // Clean text before speaking
+  function cleanForSpeech(text) {
+    return String(text)
+      .replace(/```[\s\S]*?```/g, " ")
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+      .replace(/https?:\/\/\S+/gi, " ")
+      .replace(/^\s*#{1,6}\s*/gm, "")
+      .replace(/^\s*[-*•▪◦]+\s*/gm, "")
+      .replace(/[*_~`]/g, " ")
+      .replace(/\p{Extended_Pictographic}/gu, " ")
+      .replace(/[\uFE0E\uFE0F\u200D]/g, "")
+      .replace(/[★☆✦✧◆◇■□●○→←↑↓✓✔✨♡♥]/g, " ")
+      .replace(/[.…]{2,}/g, " ")
+      .replace(/[|<>]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  // Replace the existing global speak function
+  window.speak = function (text) {
+
+    const spokenText = cleanForSpeech(text);
+    if (!spokenText) return;
+
+    synth.cancel();
+
+    const u = new SpeechSynthesisUtterance(spokenText);
+
+    u.lang = "hi-IN";
+    u.rate = 0.94;
+    u.pitch = 1.04;
+    u.volume = 1;
+
+    if (hindiVoice) {
+      u.voice = hindiVoice;
+    }
+
+    synth.speak(u);
+  };
+
+})();
+</script>
+
