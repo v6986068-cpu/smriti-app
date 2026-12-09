@@ -686,3 +686,66 @@ header {
 })();
 </script>
 
+<script>
+// ===== SMRITI INDIAN VOICE V3 =====
+(function () {
+  if (!("speechSynthesis" in window)) return;
+
+  const synth = window.speechSynthesis;
+  let indianVoice = null;
+
+  function selectIndianVoice() {
+    const voices = synth.getVoices();
+
+    indianVoice =
+      voices.find(v => /^hi-IN$/i.test(v.lang)) ||
+      voices.find(v => /^en-IN$/i.test(v.lang)) ||
+      voices.find(v => /^hi/i.test(v.lang)) ||
+      voices.find(v => /^en-IN/i.test(v.lang)) ||
+      null;
+  }
+
+  selectIndianVoice();
+  synth.addEventListener("voiceschanged", selectIndianVoice);
+
+  function cleanText(text) {
+    return String(text)
+      .replace(/```[\s\S]*?```/g, " ")
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+      .replace(/https?:\/\/\S+/gi, " ")
+      .replace(/[#*_~`]/g, " ")
+      .replace(/^\s*[-•▪◦]+\s*/gm, "")
+      .replace(/\p{Extended_Pictographic}/gu, " ")
+      .replace(/[★☆✦✧◆◇■□●○→←↑↓✓✔✨♡♥]/g, " ")
+      .replace(/[.…]{2,}/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  window.speak = function (text) {
+    const spoken = cleanText(text);
+    if (!spoken) return;
+
+    synth.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(spoken);
+
+    utterance.lang = indianVoice
+      ? indianVoice.lang
+      : "hi-IN";
+
+    utterance.rate = 0.92;
+    utterance.pitch = 1.04;
+    utterance.volume = 1;
+
+    if (indianVoice) {
+      utterance.voice = indianVoice;
+    }
+
+    synth.speak(utterance);
+  };
+
+  console.log("Smriti Indian Voice V3 loaded");
+})();
+</script>
+
